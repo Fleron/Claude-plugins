@@ -23,7 +23,7 @@ Keep the feature outcomes in mind while establishing the implementation approach
 
 Ground that approach in the current flow: who owns the data and state, where it enters and changes, and which existing mechanisms can carry the new behaviour. Agree on the smallest coherent change and its verification before implementation. If discovery changes a major architectural boundary or the agreed scope, revisit that direction before expanding the work. Verify the intended repository and branch immediately before the first implementation mutation.
 
-For changed collection reads, settle the semantics in the Approach: who owns the fields used
+For changed collection reads, settle the semantics in the record: who owns the fields used
 for filtering and ordering, where filtering, ordering and cursor selection happen, and what
 bounds the work per request. Distinguish a page or batch size from a total-data limit and state
 where any total-data limit is enforced and why it is a product requirement. Do not introduce
@@ -34,52 +34,43 @@ Then dispatch the `plan-reviewer` agent. Loop until it replies `approved, no blo
 
 ## Output
 
-Present the plan in chat. Emit exactly these headings:
+Present the plan in chat as a decision record. It is read by the user, who was there, and by a
+capable implementer who reads the code. It records what was decided and why, not instructions.
 
 ```markdown
-# <feature name>
+# <feature name>: decisions
 
-## Outcome
-What a user can do after this ships, in plain language. The commands to run and what they see.
+**Goal:** what changes for whom, and why, in one or two sentences.
 
-## Context
-How the relevant parts of the repo fit together today. Full repository-relative paths, exact
-function and module names, where new files go. Define every term that is not ordinary English
-the first time, and say where it shows up in this repo. Trace the relevant current data flow
-and identify who owns its data and state.
+## What you set
+- <decision the user made, in their words> — <cost accepted, if any>
 
-## Approach
-The technical design and how it slots into the existing structure. Which existing mechanisms
-extend, what is new and where it lives. Explain proposed changes to data ownership, state and
-architectural boundaries, and why this is the smallest coherent change. Every ambiguity
-resolved here, with why; leave incidental low-level details to implementation.
+## What came up
+- <question, finding or pushback from research, discussion or review> — <how it was settled and why>
 
-## Not doing
-- <thing a reader would otherwise assume is included>
+## Agreed details
+Names, patterns, structure, schema, contracts and UI validated together. Link approved
+artifacts (mocks, schema, contracts) instead of re-pasting them; quote exact names and text only
+where they were agreed.
 
-## Decisions
-D1. <decision> — <the cost we accept by taking it>
+## Needs your call
+- <open decision> — <recommendation and its cost>
 
-## Steps
-1. <idempotent step, safe to rerun> → check: <how you know it worked>
-
-## Validation
-<working directory> `<exact command>` → <expected output>. Behaviour a human can verify, plus
-a scenario that proves the change does something beyond compiling.
-Choose functional cases that would reject the weaker solution. For changed collections, include
-the relevant cases: matches beyond a prior scan window, global ordering across pages, or related
-names outside the loaded page. Use the cases the behavior requires, rather than checking only
-page traversal or an implementation's chosen limit.
+## Your validation
+What the user checks themselves before it ships: the changes they review by hand (for example
+contracts, database schema and package or dependency changes), UI proof for every UI change, and
+any behaviour they want to see working.
 ```
 
 Writing rules:
 
-- **Self-contained.** A novice with only this document and the repo can do the work. No "as discussed", no pointers to other docs in place of the explanation.
-- **Outcome first.** Acceptance is behaviour ("GET /health returns 200 with body OK"), never an internal attribute ("added a HealthCheck struct"). For internal changes, show how the effect is still demonstrable.
-- **Resolve, don't delegate.** Ambiguity gets settled in the plan with a reason. Over-explain user-visible effects, under-specify incidental implementation detail.
-- **Safe to rerun.** Steps are idempotent. Anything destructive spells out backup or fallback.
-- **Every tradeoff is a D-line.** A cost buried in prose reads as settled.
-- **Evidence.** Where a step produces output that proves success, include a short indented example.
+- **Record, don't instruct.** No file inventories, step lists, test commands or tours of the
+  repo. The implementer finds those in the code.
+- **The user's own words** for what they stated or set. Mark anything you assumed and they did not
+  confirm as an assumption.
+- **Every accepted cost is named** next to its decision. A cost buried in prose reads as settled.
+- **Omit empty sections.** No "Needs your call" when nothing is open.
+- **Ask what they validate** when it is not already known for this repo; don't invent a checklist.
 
 ## Record
 

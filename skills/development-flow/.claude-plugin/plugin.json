@@ -1,7 +1,7 @@
 {
   "name": "development-flow",
   "description": "Feature planning, plan-to-issues, parallel-lens code review, native Claude goal pause, PR babysitting, batch-approved PR Butler with shared local history, and tailnet sharing.",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "author": {
     "name": "Emil Fleron"
   }
